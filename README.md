@@ -61,9 +61,15 @@ uvicorn backend.main:app --port 8000   # http://localhost:8000
 ```
 
 ## Deployment
-The Docker image is deployable as-is to any container host. For Vercel, deploy
-`frontend/` as a static site and the FastAPI backend to a Python host (or split
-the API into serverless functions); set the frontend to call that API origin.
+**Vercel (single project):** import this repo in Vercel and deploy — no extra
+settings needed. `vercel.json` builds the frontend (`frontend/dist`, served
+static with SPA fallback) and routes `/api/*` to `api/index.py`, a Python
+serverless function exposing the same FastAPI app; `data/dataset.json` is
+bundled into the function via `functions.includeFiles`, and root
+`requirements.txt` provides FastAPI.
+
+The Docker image is also deployable as-is to any container host
+(`docker compose up --build`).
 
 ## AI assistance disclosure
 AI tools (Muse, an AI assistant) were used to help design and write this
