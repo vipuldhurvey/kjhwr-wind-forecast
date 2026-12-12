@@ -1,5 +1,7 @@
 # Wind Forecast Accuracy Portal — January 2026
 
+
+**Live demo:** https://kjhwr-wind-forecast.vercel.app
 A decision-support web app for a UK energy utility buying wholesale electricity:
 it shows the **latest wind-generation forecast that was actually available at the
 moment of a purchase decision**, and **quantitatively evaluates forecast accuracy**
